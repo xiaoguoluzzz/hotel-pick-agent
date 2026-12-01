@@ -1,0 +1,12 @@
+# 开发、测试与 Windows 桌面端打包依赖
+# 安装方式：
+#   pip install -r requirements-dev.txt
+-r requirements.txt
+
+# 自动化测试（后端单元测试 / Agent Harness 回归测试）
+pytest>=8.0,<10.0
+
+# Windows 原生独立窗口桌面版打包（scripts/package_desktop.py 使用）
+pyinstaller>=6.0,<7.0
+pywebview>=5.0,<7.0
+pillow>=10.0,<12.0

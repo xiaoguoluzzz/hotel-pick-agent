@@ -1,0 +1,30 @@
+# 酒店优选智能体 · FastAPI 后端 systemd 服务
+#
+# 安装（在服务器上）：
+#   sudo cp hotelpick-backend.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now hotelpick-backend
+#
+# 常用命令：
+#   sudo systemctl status hotelpick-backend     # 看状态
+#   sudo journalctl -u hotelpick-backend -f     # 看实时日志
+#   sudo systemctl restart hotelpick-backend    # 重启
+#
+# 说明：应用通过 pydantic-settings 自动读取工作目录下的 .env，
+#      不需要在 unit 里再列环境变量；请确保 /opt/hotelpick-backend/.env 存在。
+
+[Unit]
+Description=HotelPick FastAPI backend
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+User=hotelpick
+Group=hotelpick
+WorkingDirectory=/opt/hotelpick-backend
+ExecStart=/opt/hotelpick-backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

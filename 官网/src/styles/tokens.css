@@ -1,0 +1,271 @@
+/* ============================================================
+   酒店优选智能体 · 设计 Token 与基础排版
+   设计语言：精密导视系统（企业软件级演进）
+   - 品牌深绿 #0E6B52：主操作与权威识别
+   - 冷灰白表面层级 #FFFFFF / #F6F8F7 / #ECEFED
+   - 信号黄 #D9A306：克制用于状态点、名次高亮与指示器
+   - 深林沥青 #111715：深色体验区与极简页脚
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* 品牌与语义色 */
+  --green: #0e6b52;
+  --green-deep: #09523e;
+  --green-bright: #148466;
+  --green-tint: #ecf5f1;
+  --green-ring: rgba(14, 107, 82, 0.22);
+
+  --yellow: #d9a306;
+  --yellow-bright: #eab81d;
+  --yellow-tint: #fef7dc;
+  --yellow-ink: #7a5900;
+
+  --blue: #1f5fa8;
+  --blue-tint: #edf3fb;
+  --danger: #b42318;
+  --danger-tint: #fef3f2;
+
+  /* 表面与中性色 */
+  --white: #ffffff;
+  --paper: #f6f8f7;
+  --paper-2: #ecefed;
+  --asphalt: #111715;
+  --asphalt-2: #18211e;
+  --ink: #131917;
+  --muted: #52605a;
+  --fog: #788680;
+  --line: rgba(19, 25, 23, 0.09);
+  --line-strong: rgba(19, 25, 23, 0.18);
+
+  /* 字体体系：严谨现代无衬线 + 等宽/紧凑数据体 */
+  --font-sans: "Noto Sans SC Variable", "HarmonyOS Sans SC", "MiSans",
+    "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI",
+    system-ui, sans-serif;
+  --font-display: "Noto Sans SC Variable", "HarmonyOS Sans SC", "MiSans",
+    "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-cond: "Barlow Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
+
+  /* 字号体系 */
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-32: clamp(1.625rem, 2.5vw, 2.125rem);
+  --fs-56: clamp(2.25rem, 4.2vw, 3.375rem);
+
+  /* 布局与间距 */
+  --container: 1180px;
+  --nav-h: 64px;
+  --pad-x: clamp(20px, 4vw, 48px);
+  --sec-pad: clamp(64px, 7.5vw, 96px);
+
+  /* 圆角层级 */
+  --r-chip: 6px;
+  --r-card: 10px;
+  --r-screen: 14px;
+
+  /* 企业级多层环境阴影 */
+  --shadow-sm: 0 1px 2px rgba(10, 26, 20, 0.05),
+    0 1px 1px rgba(10, 26, 20, 0.03);
+  --shadow-md: 0 2px 4px rgba(10, 26, 20, 0.04),
+    0 12px 28px -6px rgba(10, 26, 20, 0.08);
+  --shadow-lg: 0 4px 10px rgba(10, 26, 20, 0.05),
+    0 24px 56px -14px rgba(10, 26, 20, 0.14);
+  --shadow-btn: 0 1px 2px rgba(9, 82, 62, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-btn-hover: 0 4px 12px rgba(9, 82, 62, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* ---------- 基础重置 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  line-height: 1.72;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--green-deep);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--green);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--green-tint);
+  color: var(--green-deep);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+[id] {
+  scroll-margin-top: calc(var(--nav-h) + 64px);
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 120;
+  background: var(--asphalt);
+  color: var(--white);
+  padding: 8px 16px;
+  border-radius: var(--r-chip);
+  text-decoration: none;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: var(--white);
+}
+
+/* ---------- 排版与容器工具 ---------- */
+.wrap {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+.lead {
+  font-size: clamp(1rem, 1.3vw, 1.0625rem);
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 42em;
+}
+
+.small {
+  font-size: var(--fs-14);
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.num {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.01em;
+}
+
+.page-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-block: clamp(44px, 6vw, 72px) clamp(28px, 4vw, 40px);
+}
+
+.page-head h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-56);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 18em;
+}
+
+.sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.sec-head h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-32);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 24em;
+}
+
+.sec-head .lead {
+  max-width: 40em;
+}
+
+.section {
+  padding-block: var(--sec-pad);
+}
+
+.section--tight {
+  padding-block: clamp(40px, 5vw, 60px);
+}
+
+/* 精密坐标点阵背景工具类 */
+.bg-grid-light {
+  background-image: radial-gradient(rgba(14, 107, 82, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}

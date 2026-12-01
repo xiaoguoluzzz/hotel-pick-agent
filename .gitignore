@@ -1,0 +1,64 @@
+# =========================
+# Python / Backend
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.pytest_tmp/
+/backend/.pytest_tmp/
+/backend/data/
+/backend/app/desktop_static/
+
+# =========================
+# Node / Frontend (官网)
+# =========================
+node_modules/
+官网/dist/
+官网/deploy/hotel-agent-site-dist/
+官网/public/downloads/
+
+# =========================
+# 打包构建产物与本地归档
+# =========================
+.build_desktop/
+artifacts/
+*.zip
+*.exe
+*.spec
+
+# =========================
+# 本地课程/管理类文档（规格说明书、会议纪要、参考表格与答辩速查卡，仅保留在本地）
+# =========================
+/*.docx
+/*.pdf
+/*.xlsx
+/*.xls
+/答辩速查卡.md
+
+# =========================
+# 环境变量、密钥与本地数据库
+# =========================
+.env
+.env.*
+!.env.example
+**/llm_config.json
+*.db
+*.sqlite
+*.sqlite3
+hotelpick-backup.sql
+snapshots/
+
+# =========================
+# 编辑器与操作系统临时文件
+# =========================
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+~$*.docx
+~$*.xlsx

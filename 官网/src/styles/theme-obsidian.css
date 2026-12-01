@@ -1,0 +1,967 @@
+/* ============================================================
+   酒店优选智能体 · 深空青曜光学主题（Obsidian Cyan-Emerald）
+   设计原则：
+   - 仅作用于 [data-theme="obsidian"] 页面（首页、工作台、产品功能、登录、个人中心）
+   - 文档/阅读页（FAQ、关于、安全、隐私、协议）保留原有浅色阅读底
+   - 100% 保持原有页面结构、文案与交互逻辑不变
+   ============================================================ */
+
+:root[data-theme="obsidian"] {
+  color-scheme: dark;
+
+  /* 核心色彩 Token（深空青曜体系） */
+  --obs-bg: #071013;
+  --obs-bg-alt: #0a161a;
+  --obs-panel-top: #12262d;
+  --obs-panel-bot: #0b181d;
+  --obs-well: #071115;
+
+  --green: #2ce5b5;
+  --green-deep: #5eead4;
+  --green-bright: #4af2c6;
+  --green-tint: rgba(44, 229, 181, 0.12);
+  --green-ring: rgba(44, 229, 181, 0.28);
+
+  --yellow: #f5b83d;
+  --yellow-bright: #fbbf24;
+  --yellow-tint: rgba(245, 184, 61, 0.16);
+  --yellow-ink: #fcd34d;
+
+  --blue: #38bdf8;
+  --blue-tint: rgba(56, 189, 248, 0.14);
+  --danger: #f87171;
+  --danger-tint: rgba(248, 113, 113, 0.14);
+
+  /* 语义中性色重映射 */
+  --white: #0e1e24;
+  --paper: #0a161a;
+  --paper-2: #132830;
+  --asphalt: #050c0e;
+  --asphalt-2: #0a171c;
+  --ink: #ecf6f4;
+  --muted: #8aa6a3;
+  --fog: #567270;
+  --line: rgba(94, 234, 200, 0.12);
+  --line-strong: rgba(94, 234, 200, 0.24);
+
+  /* 雷达图专用暗色光学 Token */
+  --radar-grid: rgba(94, 234, 200, 0.18);
+  --radar-fill: rgba(44, 229, 181, 0.18);
+  --radar-stroke: #2ce5b5;
+  --radar-dot: #f5b83d;
+  --radar-dot-stroke: #071013;
+  --radar-text: #ecf6f4;
+  --radar-val: #2ce5b5;
+
+  /* 深空光学阴影 */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-lg: 0 24px 64px -16px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --shadow-btn: 0 2px 14px rgba(44, 229, 181, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  --shadow-btn-hover: 0 6px 24px rgba(44, 229, 181, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+/* ---------- 全局底色与排版微调 ---------- */
+[data-theme="obsidian"] body {
+  background: var(--obs-bg);
+  color: var(--ink);
+}
+
+[data-theme="obsidian"] ::selection {
+  background: rgba(44, 229, 181, 0.28);
+  color: #ecf6f4;
+}
+
+[data-theme="obsidian"] a {
+  color: #2ce5b5;
+}
+
+[data-theme="obsidian"] a:hover {
+  color: #5eead4;
+}
+
+/* ---------- 按钮与交互胶囊 ---------- */
+[data-theme="obsidian"] .btn {
+  background: linear-gradient(135deg, #3bf0c2, #18c297);
+  border-color: rgba(94, 234, 200, 0.55);
+  color: #04221b;
+  font-weight: 700;
+}
+
+[data-theme="obsidian"] .btn:hover {
+  background: linear-gradient(135deg, #5ef5ce, #22d3a7);
+  border-color: #5eead4;
+  color: #04221b;
+}
+
+[data-theme="obsidian"] .btn--ghost {
+  background: rgba(14, 30, 36, 0.68);
+  border-color: rgba(94, 234, 200, 0.26);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="obsidian"] .btn--ghost:hover {
+  background: rgba(44, 229, 181, 0.1);
+  border-color: rgba(44, 229, 181, 0.55);
+  color: #2ce5b5;
+  box-shadow: 0 4px 16px rgba(44, 229, 181, 0.14);
+}
+
+[data-theme="obsidian"] .btn--light {
+  background: linear-gradient(135deg, #3bf0c2, #18c297);
+  border-color: rgba(94, 234, 200, 0.55);
+  color: #04221b;
+}
+
+[data-theme="obsidian"] .btn--light:hover {
+  background: linear-gradient(135deg, #5ef5ce, #22d3a7);
+  border-color: #5eead4;
+  color: #04221b;
+}
+
+[data-theme="obsidian"] .btn--danger {
+  background: rgba(248, 113, 113, 0.16);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+  box-shadow: none;
+}
+
+[data-theme="obsidian"] .btn--danger:hover {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+[data-theme="obsidian"] .chip {
+  background: rgba(19, 40, 48, 0.8);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+[data-theme="obsidian"] button.chip:hover,
+[data-theme="obsidian"] a.chip:hover {
+  background: rgba(44, 229, 181, 0.12);
+  border-color: rgba(44, 229, 181, 0.36);
+}
+
+[data-theme="obsidian"] button.chip[aria-pressed="true"],
+[data-theme="obsidian"] button.chip.is-active {
+  background: #2ce5b5;
+  border-color: #2ce5b5;
+  color: #04221b;
+  font-weight: 700;
+}
+
+[data-theme="obsidian"] .tag {
+  background: rgba(19, 40, 48, 0.9);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+[data-theme="obsidian"] .tag--green {
+  background: rgba(44, 229, 181, 0.14);
+  border-color: rgba(44, 229, 181, 0.35);
+  color: #2ce5b5;
+}
+
+[data-theme="obsidian"] .tag--blue {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.34);
+  color: #38bdf8;
+}
+
+[data-theme="obsidian"] .tag--yellow {
+  background: rgba(245, 184, 61, 0.16);
+  border-color: rgba(245, 184, 61, 0.38);
+  color: #fcd34d;
+}
+
+[data-theme="obsidian"] .tag--danger {
+  background: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.36);
+  color: #fca5a5;
+}
+
+/* ---------- 顶部吸顶暗色毛玻璃导航 ---------- */
+[data-theme="obsidian"] .nav {
+  background: rgba(7, 16, 19, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(94, 234, 200, 0.14);
+}
+
+[data-theme="obsidian"] .nav__link {
+  color: var(--muted);
+}
+
+[data-theme="obsidian"] .nav__link:hover,
+[data-theme="obsidian"] .nav__link.is-active {
+  color: var(--ink);
+}
+
+[data-theme="obsidian"] .nav__link::after {
+  background: #2ce5b5;
+  box-shadow: 0 0 10px rgba(44, 229, 181, 0.65);
+}
+
+[data-theme="obsidian"] .nav__user {
+  background: rgba(16, 33, 39, 0.85);
+  border-color: rgba(94, 234, 200, 0.24);
+  color: var(--ink);
+}
+
+[data-theme="obsidian"] .nav__user:hover {
+  background: rgba(44, 229, 181, 0.12);
+  border-color: rgba(44, 229, 181, 0.48);
+}
+
+[data-theme="obsidian"] .nav__avatar {
+  background: linear-gradient(135deg, #3bf0c2, #18c297);
+  color: #04221b;
+}
+
+[data-theme="obsidian"] .nav__burger {
+  background: rgba(16, 33, 39, 0.85);
+  border-color: var(--line-strong);
+}
+
+[data-theme="obsidian"] .nav__mobile {
+  background: #091418;
+  border-top-color: var(--line);
+}
+
+/* ---------- 首页首屏：径向坐标网格 + 环境光场 ---------- */
+[data-theme="obsidian"] .hero {
+  position: relative;
+  background-color: var(--obs-bg);
+  background-image: none;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-theme="obsidian"] .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(44, 229, 181, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 229, 181, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 82% at 68% 42%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 72% 82% at 68% 42%, #000 0%, transparent 78%);
+}
+
+[data-theme="obsidian"] .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(620px circle at 74% 40%, rgba(44, 229, 181, 0.14), rgba(56, 189, 248, 0.05) 45%, transparent 72%),
+    radial-gradient(420px circle at 16% 24%, rgba(56, 189, 248, 0.06), transparent 68%);
+}
+
+[data-theme="obsidian"] .hero__grid {
+  position: relative;
+  z-index: 1;
+}
+
+[data-theme="obsidian"] .hero h1 {
+  color: #ecf6f4;
+}
+
+[data-theme="obsidian"] .hero h1 span:last-child {
+  background: linear-gradient(95deg, #ecf6f4 10%, #5eead4 62%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="obsidian"] .hero__meta b {
+  color: #2ce5b5;
+}
+
+/* ---------- 光学视窗容器 (.hero-panel / .screen) ---------- */
+[data-theme="obsidian"] .hero-panel,
+[data-theme="obsidian"] .screen {
+  background: linear-gradient(180deg, var(--obs-panel-top), var(--obs-panel-bot));
+  border: 1px solid rgba(94, 234, 200, 0.28);
+  box-shadow: var(--shadow-lg);
+}
+
+[data-theme="obsidian"] .hero-panel__head,
+[data-theme="obsidian"] .screen__head {
+  background: rgba(7, 16, 19, 0.56);
+  border-bottom: 1px solid var(--line);
+}
+
+[data-theme="obsidian"] .screen__dot {
+  background: #2ce5b5;
+  box-shadow: 0 0 0 4px rgba(44, 229, 181, 0.22), 0 0 10px rgba(44, 229, 181, 0.7);
+}
+
+[data-theme="obsidian"] .hero-panel__tabs {
+  background: rgba(7, 16, 19, 0.34);
+  border-bottom-color: var(--line);
+}
+
+[data-theme="obsidian"] .hero-panel__tab {
+  background: rgba(9, 20, 23, 0.85);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+[data-theme="obsidian"] .hero-panel__tab:hover {
+  border-color: rgba(44, 229, 181, 0.42);
+  color: var(--ink);
+}
+
+[data-theme="obsidian"] .hero-panel__tab.is-active {
+  background: #2ce5b5;
+  border-color: #2ce5b5;
+  color: #04221b;
+  font-weight: 700;
+}
+
+[data-theme="obsidian"] .hero-panel__query {
+  background: rgba(44, 229, 181, 0.11);
+  border-color: rgba(44, 229, 181, 0.32);
+  color: var(--ink);
+}
+
+[data-theme="obsidian"] .hero-panel__foot {
+  background: rgba(7, 16, 19, 0.52);
+  color: var(--fog);
+}
+
+/* ---------- 酒店结果行与分数铭牌 ---------- */
+[data-theme="obsidian"] .result-row {
+  background: rgba(7, 17, 21, 0.76);
+  border-color: var(--line);
+}
+
+[data-theme="obsidian"] .result-row:hover {
+  border-color: rgba(44, 229, 181, 0.36);
+  background: rgba(12, 27, 32, 0.9);
+}
+
+[data-theme="obsidian"] .result-row:has(.result-row__rank--top) {
+  border-color: rgba(245, 184, 61, 0.38);
+  background: linear-gradient(90deg, rgba(245, 184, 61, 0.08), rgba(12, 27, 32, 0.82) 55%);
+}
+
+[data-theme="obsidian"] .result-row__rank {
+  background: rgba(19, 40, 48, 0.95);
+  color: var(--muted);
+}
+
+[data-theme="obsidian"] .result-row__rank--top {
+  background: rgba(245, 184, 61, 0.18);
+  border: 1px solid rgba(245, 184, 61, 0.48);
+  color: #f5b83d;
+}
+
+[data-theme="obsidian"] .score-plate {
+  background: linear-gradient(135deg, #3bf0c2, #18c297);
+  color: #04221b;
+  box-shadow: 0 2px 10px rgba(44, 229, 181, 0.24);
+}
+
+[data-theme="obsidian"] .score-plate--soft {
+  background: rgba(44, 229, 181, 0.12);
+  color: #2ce5b5;
+  border: 1px solid rgba(44, 229, 181, 0.32);
+  box-shadow: none;
+}
+
+/* ---------- 首页区块二：痛点对比 (detours) ---------- */
+[data-theme="obsidian"] .detours {
+  background: var(--obs-bg-alt);
+  border-bottom-color: var(--line);
+}
+
+[data-theme="obsidian"] .detour-panel--messy {
+  background: rgba(10, 20, 24, 0.72);
+  border: 1px solid rgba(138, 166, 163, 0.16);
+}
+
+[data-theme="obsidian"] .detour-panel--straight {
+  background: linear-gradient(180deg, rgba(18, 38, 45, 0.9), rgba(11, 24, 29, 0.94));
+  border: 1.5px solid rgba(44, 229, 181, 0.48);
+  box-shadow: 0 18px 48px -18px rgba(44, 229, 181, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="obsidian"] .detour-panel--straight h3 {
+  color: #2ce5b5;
+}
+
+[data-theme="obsidian"] .messy-ui {
+  background: rgba(7, 15, 18, 0.85);
+  border-color: rgba(138, 166, 163, 0.14);
+}
+
+[data-theme="obsidian"] .messy-tab {
+  background: rgba(19, 34, 39, 0.7);
+  border-color: rgba(138, 166, 163, 0.14);
+  color: var(--fog);
+}
+
+[data-theme="obsidian"] .messy-tab--active {
+  background: rgba(25, 45, 52, 0.95);
+  color: var(--muted);
+}
+
+[data-theme="obsidian"] .messy-filter {
+  background: rgba(14, 27, 32, 0.7);
+  border-color: rgba(138, 166, 163, 0.12);
+  color: var(--fog);
+}
+
+[data-theme="obsidian"] .messy-filter--on {
+  background: rgba(26, 48, 55, 0.9);
+  border-color: rgba(138, 166, 163, 0.28);
+  color: var(--muted);
+}
+
+[data-theme="obsidian"] .messy-item {
+  background: rgba(12, 24, 28, 0.85);
+  border-color: rgba(138, 166, 163, 0.14);
+}
+
+[data-theme="obsidian"] .messy-item--ad {
+  background: rgba(245, 184, 61, 0.08);
+  border-color: rgba(245, 184, 61, 0.36);
+}
+
+[data-theme="obsidian"] .straight-step {
+  background: rgba(7, 17, 21, 0.68);
+  border-color: var(--line);
+}
+
+[data-theme="obsidian"] .straight-step--result {
+  background: rgba(10, 24, 29, 0.92);
+  border-color: rgba(44, 229, 181, 0.34);
+}
+
+[data-theme="obsidian"] .straight-step__label {
+  color: #2ce5b5;
+}
+
+/* ---------- 首页区块三：场景效率对比 (benchmarks) ---------- */
+[data-theme="obsidian"] .benchmarks {
+  background: var(--obs-bg);
+  border-bottom-color: var(--line);
+}
+
+[data-theme="obsidian"] .bench-card {
+  background: linear-gradient(180deg, var(--obs-panel-top), var(--obs-panel-bot));
+  border: 1px solid rgba(94, 234, 200, 0.2);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="obsidian"] .bench-metrics {
+  background: var(--obs-well);
+  border: 1px solid rgba(94, 234, 200, 0.14);
+}
+
+[data-theme="obsidian"] .bench-metric__val {
+  color: var(--fog);
+}
+
+[data-theme="obsidian"] .bench-metric__val--us {
+  color: #2ce5b5;
+  text-shadow: 0 0 18px rgba(44, 229, 181, 0.28);
+}
+
+/* ---------- 首页区块四：能力矩阵对比表 (compare) ---------- */
+[data-theme="obsidian"] .compare {
+  background: var(--obs-bg-alt);
+}
+
+[data-theme="obsidian"] .compare__scroll {
+  background: linear-gradient(180deg, #0f2127, #0a161a);
+  border: 1px solid rgba(94, 234, 200, 0.22);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="obsidian"] .cmp-table thead th {
+  background: rgba(7, 16, 19, 0.72);
+  border-bottom-color: var(--line-strong);
+  color: var(--muted);
+}
+
+[data-theme="obsidian"] .cmp-table thead th.us {
+  background: rgba(44, 229, 181, 0.16);
+  color: #2ce5b5;
+  box-shadow: inset 0 2.5px 0 #2ce5b5, inset 1px 0 0 rgba(44, 229, 181, 0.28),
+    inset -1px 0 0 rgba(44, 229, 181, 0.28);
+}
+
+[data-theme="obsidian"] .cmp-table td.us {
+  background: rgba(44, 229, 181, 0.06);
+  box-shadow: inset 1px 0 0 rgba(44, 229, 181, 0.22),
+    inset -1px 0 0 rgba(44, 229, 181, 0.22);
+}
+
+[data-theme="obsidian"] .cmp-yes {
+  color: #2ce5b5;
+}
+
+[data-theme="obsidian"] .cmp-part {
+  color: #38bdf8;
+}
+
+[data-theme="obsidian"] .cmp-no {
+  color: var(--fog);
+}
+
+/* ---------- 对话工作台 (/demo.html) 与推荐卡 / 六维条 ---------- */
+[data-theme="obsidian"] .demo-hero {
+  background-color: var(--obs-bg);
+  color: var(--ink);
+  background-image:
+    radial-gradient(560px circle at 82% 20%, rgba(44, 229, 181, 0.12), transparent 65%),
+    linear-gradient(rgba(44, 229, 181, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 229, 181, 0.045) 1px, transparent 1px);
+  background-size: auto, 36px 36px, 36px 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-theme="obsidian"] .demo-hero h1,
+[data-theme="obsidian"] .scoring-banner h1,
+[data-theme="obsidian"] .scoring-banner {
+  color: #ecf6f4;
+}
+
+[data-theme="obsidian"] .btn--ghost-dark {
+  background: rgba(14, 30, 36, 0.68);
+  color: #ecf6f4;
+  border-color: rgba(94, 234, 200, 0.34);
+  box-shadow: none;
+}
+
+[data-theme="obsidian"] .btn--ghost-dark:hover {
+  color: #2ce5b5;
+  border-color: #2ce5b5;
+  background: rgba(44, 229, 181, 0.1);
+}
+
+[data-theme="obsidian"] .demo-status-pill {
+  background: rgba(44, 229, 181, 0.14);
+  border-color: rgba(44, 229, 181, 0.4);
+  color: #5eead4;
+}
+
+[data-theme="obsidian"] .demo-status-pill__dot {
+  background: #2ce5b5;
+  box-shadow: 0 0 8px rgba(44, 229, 181, 0.8);
+}
+
+[data-theme="obsidian"] .workbench {
+  background: var(--obs-bg-alt);
+}
+
+[data-theme="obsidian"] .rail-card {
+  background: linear-gradient(180deg, var(--obs-panel-top), var(--obs-panel-bot));
+  border-color: rgba(94, 234, 200, 0.2);
+}
+
+[data-theme="obsidian"] .template-card,
+[data-theme="obsidian"] .session-item {
+  background: rgba(7, 17, 21, 0.72);
+  border-color: var(--line);
+}
+
+[data-theme="obsidian"] .template-card:hover,
+[data-theme="obsidian"] .session-item:hover {
+  background: rgba(16, 36, 43, 0.92);
+  border-color: rgba(44, 229, 181, 0.45);
+}
+
+[data-theme="obsidian"] .session-item.is-active {
+  background: rgba(44, 229, 181, 0.12);
+  border-color: #2ce5b5;
+}
+
+[data-theme="obsidian"] .guest-cta-card {
+  background: linear-gradient(180deg, rgba(44, 229, 181, 0.11), rgba(11, 24, 29, 0.92));
+  border-color: rgba(44, 229, 181, 0.34);
+}
+
+[data-theme="obsidian"] .chat .screen__body,
+[data-theme="obsidian"] .chat__log {
+  background: rgba(7, 15, 18, 0.84);
+}
+
+[data-theme="obsidian"] .msg__who {
+  background: rgba(19, 40, 48, 0.95);
+  color: #2ce5b5;
+}
+
+[data-theme="obsidian"] .msg--user .msg__who {
+  background: #2ce5b5;
+  color: #04221b;
+}
+
+[data-theme="obsidian"] .msg__bubble {
+  background: rgba(16, 33, 39, 0.9);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+[data-theme="obsidian"] .msg--user .msg__bubble {
+  background: rgba(44, 229, 181, 0.12);
+  border-color: rgba(44, 229, 181, 0.34);
+}
+
+[data-theme="obsidian"] .rec-card,
+[data-theme="obsidian"] .confirm-card,
+[data-theme="obsidian"] .collect-box {
+  background: linear-gradient(180deg, #11242b, #0b181d);
+  border-color: rgba(94, 234, 200, 0.24);
+}
+
+[data-theme="obsidian"] .confirm-card__head,
+[data-theme="obsidian"] .collect-box__head {
+  background: rgba(7, 16, 19, 0.6);
+}
+
+[data-theme="obsidian"] .rec-card__reason {
+  background: rgba(7, 16, 19, 0.56);
+  border-left-color: #2ce5b5;
+}
+
+[data-theme="obsidian"] .bar-track,
+[data-theme="obsidian"] .collect-box__bar {
+  background: var(--obs-well);
+  border: 1px solid rgba(94, 234, 200, 0.12);
+}
+
+[data-theme="obsidian"] .bar-fill,
+[data-theme="obsidian"] .collect-box__fill {
+  background: linear-gradient(90deg, #14b890, #5eead4);
+}
+
+[data-theme="obsidian"] .chat__suggest,
+[data-theme="obsidian"] .chat__foot {
+  background: rgba(7, 16, 19, 0.68);
+}
+
+[data-theme="obsidian"] .chat__suggest button {
+  background: rgba(16, 33, 39, 0.85);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+[data-theme="obsidian"] .chat__suggest button:hover {
+  background: rgba(44, 229, 181, 0.14);
+  border-color: #2ce5b5;
+  color: #5eead4;
+}
+
+[data-theme="obsidian"] .chat__input {
+  background: rgba(9, 20, 24, 0.92);
+}
+
+[data-theme="obsidian"] .chat__input input {
+  background: var(--obs-well);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+/* ---------- 产品功能页 (/features.html) ---------- */
+[data-theme="obsidian"] .feat-hero {
+  background: var(--obs-bg);
+  background-image: radial-gradient(520px circle at 76% 42%, rgba(44, 229, 181, 0.1), transparent 68%);
+}
+
+[data-theme="obsidian"] .arch-matrix {
+  background: linear-gradient(180deg, var(--obs-panel-top), var(--obs-panel-bot));
+  border-color: rgba(94, 234, 200, 0.24);
+}
+
+[data-theme="obsidian"] .arch-matrix__head {
+  background: rgba(7, 16, 19, 0.6);
+}
+
+[data-theme="obsidian"] .anchor-nav {
+  background: rgba(7, 16, 19, 0.84);
+  border-block-color: var(--line);
+}
+
+[data-theme="obsidian"] .feat-tab {
+  background: rgba(14, 30, 36, 0.85);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+[data-theme="obsidian"] .feat-tab.is-active {
+  background: #2ce5b5;
+  border-color: #2ce5b5;
+  color: #04221b;
+}
+
+[data-theme="obsidian"] .feat-tab.is-active .num {
+  color: #04221b;
+}
+
+[data-theme="obsidian"] .star-select button {
+  background: rgba(14, 30, 36, 0.85);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+[data-theme="obsidian"] .star-select button[aria-pressed="true"] {
+  background: #2ce5b5;
+  border-color: #2ce5b5;
+  color: #04221b;
+}
+
+[data-theme="obsidian"] .mini-lab__sliders,
+[data-theme="obsidian"] .mini-lab__radar,
+[data-theme="obsidian"] .panel-stat div,
+[data-theme="obsidian"] .pref-item,
+[data-theme="obsidian"] .history-row,
+[data-theme="obsidian"] .base-card {
+  background: rgba(7, 17, 21, 0.72);
+  border-color: var(--line);
+}
+
+[data-theme="obsidian"] .rank-item {
+  background: rgba(7, 17, 21, 0.78);
+  border-color: var(--line);
+}
+
+[data-theme="obsidian"] .rank-item:hover {
+  background: rgba(16, 36, 43, 0.9);
+  border-color: rgba(44, 229, 181, 0.36);
+}
+
+[data-theme="obsidian"] .rank-item.is-active {
+  background: rgba(44, 229, 181, 0.12);
+  border-color: #2ce5b5;
+  box-shadow: 0 0 0 1px rgba(44, 229, 181, 0.45);
+}
+
+[data-theme="obsidian"] input[type="range"]::-webkit-slider-runnable-track {
+  background: rgba(94, 234, 200, 0.16);
+}
+
+[data-theme="obsidian"] input[type="range"]::-moz-range-track {
+  background: rgba(94, 234, 200, 0.16);
+}
+
+[data-theme="obsidian"] input[type="range"]::-webkit-slider-thumb {
+  background: #ecf6f4;
+  border-color: #2ce5b5;
+}
+
+[data-theme="obsidian"] input[type="range"]::-moz-range-thumb {
+  background: #ecf6f4;
+  border-color: #2ce5b5;
+}
+
+[data-theme="obsidian"] .switch::after {
+  background: #ecf6f4;
+}
+
+[data-theme="obsidian"] .switch[aria-pressed="true"] {
+  background: #2ce5b5;
+  border-color: #2ce5b5;
+}
+
+[data-theme="obsidian"] .switch[aria-pressed="true"]::after {
+  background: #04221b;
+}
+
+/* ---------- 登录 / 个人中心 / 弹窗 ---------- */
+[data-theme="obsidian"] .auth-page,
+[data-theme="obsidian"] .account-page {
+  background: var(--obs-bg);
+}
+
+[data-theme="obsidian"] .auth-card,
+[data-theme="obsidian"] .account-card,
+[data-theme="obsidian"] .modal-card {
+  background: linear-gradient(180deg, var(--obs-panel-top), var(--obs-panel-bot));
+  border-color: rgba(94, 234, 200, 0.24);
+}
+
+[data-theme="obsidian"] .modal-card__head {
+  background: rgba(7, 16, 19, 0.62);
+}
+
+[data-theme="obsidian"] .modal-card__close {
+  background: rgba(14, 30, 36, 0.85);
+  border-color: var(--line);
+}
+
+[data-theme="obsidian"] .contact-form input,
+[data-theme="obsidian"] .contact-form textarea,
+[data-theme="obsidian"] .auth-form input,
+[data-theme="obsidian"] .account-form input {
+  background: var(--obs-well);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+[data-theme="obsidian"] .account-avatar {
+  background: linear-gradient(135deg, #3bf0c2, #18c297);
+  color: #04221b;
+}
+
+/* ---------- 常见问题页 (/faq.html) ---------- */
+[data-theme="obsidian"] .faq-hero {
+  background-color: var(--obs-bg);
+  background-image:
+    radial-gradient(520px circle at 78% 28%, rgba(44, 229, 181, 0.11), transparent 66%),
+    linear-gradient(rgba(44, 229, 181, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 229, 181, 0.045) 1px, transparent 1px);
+  background-size: auto, 36px 36px, 36px 36px;
+  border-bottom-color: var(--line);
+}
+
+[data-theme="obsidian"] .faq-search {
+  background: rgba(11, 24, 29, 0.88);
+  border-color: rgba(94, 234, 200, 0.26);
+}
+
+[data-theme="obsidian"] .faq-search input {
+  color: var(--ink);
+}
+
+[data-theme="obsidian"] .faq-search input::placeholder {
+  color: var(--fog);
+}
+
+[data-theme="obsidian"] .faq-cat-btn.is-active {
+  background: rgba(44, 229, 181, 0.14);
+  border-color: rgba(44, 229, 181, 0.36);
+  color: #2ce5b5;
+}
+
+[data-theme="obsidian"] .faq__mark {
+  background: rgba(19, 40, 48, 0.92);
+  color: #2ce5b5;
+  border: 1px solid var(--line);
+}
+
+[data-theme="obsidian"] .faq__item details[open] .faq__mark {
+  background: #2ce5b5;
+  border-color: #2ce5b5;
+  color: #04221b;
+}
+
+[data-theme="obsidian"] .faq-contact {
+  background: linear-gradient(135deg, rgba(18, 42, 49, 0.95), rgba(10, 24, 29, 0.98));
+  border: 1px solid rgba(44, 229, 181, 0.36);
+  color: var(--ink);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="obsidian"] .faq-contact h2 {
+  color: #ecf6f4;
+}
+
+[data-theme="obsidian"] .faq-contact p {
+  color: var(--muted);
+}
+
+/* ---------- 关于我们页 (/about.html) ---------- */
+[data-theme="obsidian"] .statement {
+  background-color: var(--obs-bg);
+  background-image:
+    radial-gradient(620px circle at 76% 32%, rgba(44, 229, 181, 0.14), rgba(56, 189, 248, 0.05) 45%, transparent 72%),
+    linear-gradient(rgba(44, 229, 181, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(44, 229, 181, 0.05) 1px, transparent 1px);
+  background-size: auto, 36px 36px, 36px 36px;
+  color: #ecf6f4;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-theme="obsidian"] .statement h1 {
+  color: #ecf6f4;
+}
+
+[data-theme="obsidian"] .statement .lead {
+  color: var(--muted);
+}
+
+[data-theme="obsidian"] .about-stat {
+  background: linear-gradient(180deg, rgba(18, 38, 45, 0.85), rgba(11, 24, 29, 0.92));
+  border-color: rgba(94, 234, 200, 0.24);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="obsidian"] .about-stat .num {
+  color: #2ce5b5;
+}
+
+[data-theme="obsidian"] .about-stat span:last-child {
+  color: var(--muted);
+}
+
+[data-theme="obsidian"] .value-card,
+[data-theme="obsidian"] .pillar {
+  background: linear-gradient(180deg, var(--obs-panel-top), var(--obs-panel-bot));
+  border-color: rgba(94, 234, 200, 0.2);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="obsidian"] .pillar--lead {
+  background: linear-gradient(180deg, rgba(44, 229, 181, 0.14), rgba(11, 24, 29, 0.94));
+  border-color: rgba(44, 229, 181, 0.42);
+}
+
+[data-theme="obsidian"] .pillar__icon {
+  background: linear-gradient(135deg, #3bf0c2, #18c297);
+  color: #04221b;
+}
+
+[data-theme="obsidian"] .pillar--lead .pillar__icon {
+  background: linear-gradient(135deg, #f5b83d, #d99b1e);
+  color: #1f1400;
+}
+
+[data-theme="obsidian"] .value-card__icon {
+  background: rgba(44, 229, 181, 0.14);
+  color: #2ce5b5;
+  border: 1px solid rgba(44, 229, 181, 0.28);
+}
+
+/* ---------- 页脚统一微调 ---------- */
+[data-theme="obsidian"] .footer {
+  background: #040b0d;
+  border-top: 1px solid rgba(94, 234, 200, 0.14);
+}
+
+[data-theme="obsidian"] .footer__brand-row strong,
+[data-theme="obsidian"] .footer h3 {
+  color: #ecf6f4;
+}
+
+[data-theme="obsidian"] .footer__links a,
+[data-theme="obsidian"] .footer__links button {
+  color: rgba(236, 246, 244, 0.66);
+}
+
+[data-theme="obsidian"] .footer__email-link {
+  color: rgba(236, 246, 244, 0.56);
+}
+
+[data-theme="obsidian"] .footer__links a:hover,
+[data-theme="obsidian"] .footer__links button:hover,
+[data-theme="obsidian"] .footer__email-link:hover {
+  color: #2ce5b5;
+}
+
+[data-theme="obsidian"] .footer__status-dot {
+  background: #2ce5b5;
+  box-shadow: 0 0 8px rgba(44, 229, 181, 0.75);
+}

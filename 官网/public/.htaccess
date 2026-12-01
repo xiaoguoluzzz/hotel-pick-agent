@@ -1,0 +1,24 @@
+# 酒店优选智能体 · 产品官网（独立多页 MPA）
+# Apache / 免费虚拟主机（如 InfinityFree）多页路由配置
+# Nginx 服务器请使用 deploy/nginx.conf，本文件无副作用
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # 已存在的文件/目录直接返回（含 *.html 与 assets 静态资源）
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 无后缀路径自动匹配同名独立 HTML（如 /features → /features.html）
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
+  # 其余未知路径回退到首页
+  RewriteRule . /index.html [L]
+
+  # 可选：在控制面板申请免费 SSL 并生效后，可取消下面两行注释强制 HTTPS
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

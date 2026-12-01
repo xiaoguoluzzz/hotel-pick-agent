@@ -1,0 +1,12 @@
+# 采集种子列表示例：每行「酒店详情页链接[,每晚起价]」
+# - 链接要在携程 App/网页里打开具体酒店页后复制（形如 https://hotels.ctrip.com/hotels/数字.html）
+# - 价格可留空：脚本会自动从 Trip.com（携程集团）友好链接抓「起价」快照；
+#   如果自动抓不到，再人工填在逗号后面兜底
+# - 以 # 开头是注释；间隔由程序控制（默认每页 4~7 秒），一次建议不超过 30 家
+#
+# 示例（已用真实页面验证过解析链路，价格会自动抓取）：
+https://hotels.ctrip.com/hotels/436122.html
+# 手工填价的写法：https://hotels.ctrip.com/hotels/436122.html,389
+#
+# 采集：python -m app.collector.cli collect -i seeds.example.txt -o snapshots/demo.json
+# 导入：python -m app.collector.cli import snapshots/demo.json

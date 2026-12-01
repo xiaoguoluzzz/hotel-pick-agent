@@ -1,0 +1,5 @@
+/* 样式入口：按设计 Token → 通用组件 → 页面模块分层组织 */
+@import "./tokens.css";
+@import "./components.css";
+@import "./pages.css";
+@import "./theme-obsidian.css";
