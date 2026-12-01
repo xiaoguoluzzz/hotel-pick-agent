@@ -263,6 +263,6 @@ python -m app.collector.cli import snapshots/hangzhou.json --replace-city
 
 ## 生产部署与演进规划
 
-* 完整 Ubuntu + MySQL 8 + Nginx + systemd 云端部署流程见根目录 [部署手册.md](../部署手册.md)。
+* 完整 Ubuntu + MySQL 8 + Nginx + systemd 云端部署流程见 [docs/ops/部署手册.md](../docs/ops/部署手册.md)。
 * Windows 免安装独立桌面端构建见根目录 [scripts/package_desktop.py](../scripts/package_desktop.py)。
 * **后续工程演进项**：引入 Alembic 管理正式数据库迁移、配置 HTTPS 域名证书与登录接口防暴破限流、补充真实大模型端到端评测基准（Agent Eval）及地图 POI 坐标测距工具。

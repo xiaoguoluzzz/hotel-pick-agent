@@ -62,7 +62,7 @@ npm run preview    # 本地预览构建产物
 **若要让对话与留言走真实后端**，还需按 `backend/README.md` 在该服务器部署
 FastAPI + MySQL（uvicorn 监听 127.0.0.1:8000），`deploy/nginx.conf` 已包含
 `location /api/` 反向代理；只部署静态站则对话自动降级、留言不可用。
-一步步的完整流程（含后端）见项目根目录《部署手册.md》。
+一步步的完整流程（含后端）见 `docs/ops/部署手册.md`。
 
 **第 1 步 · 构建**（在本地 `官网` 目录）：
 
@@ -139,7 +139,7 @@ sudo nginx -t && sudo systemctl reload nginx
 > 注意：免费主机跑不了 Python/MySQL 后端。部署在这里时，对话体验会自动降级
 > 为本地模拟演示，页脚「联系我们」表单无法提交（可点「或直接发邮件」）。
 > 需要真实对话与留言功能，请部署到云服务器（见上一节）。
-> 想保留 `hotelpick.gt.tc` 又用真实后端？见《部署手册.md》附录的
+> 想保留 `hotelpick.gt.tc` 又用真实后端？见 `docs/ops/部署手册.md` 附录的
 > 「InfinityFree + 云服务器 API 混合部署」（用 `VITE_API_BASE` 指向服务器 IP）。
 
 1. 使用仓库中已构建好的 `deploy/hotel-agent-site-dist.zip`（**已包含 `.htaccess`**，

@@ -51,8 +51,9 @@ flowchart LR
 | [backend/](backend/README.md) | FastAPI 后端源码、智能体核心、六维评分引擎、合规采集器与 29 项自动化测试 |
 | [官网/](官网/README.md) | React 18 + Vite 5 多页面产品官网、在线对话体验、评分实验台、账号页与桌面工作台前端 |
 | [scripts/package_desktop.py](scripts/package_desktop.py) | Windows 免安装独立桌面端一键打包脚本（含品牌图标生成、PyInstaller 打包与双阶段真机冒烟验证） |
-| [docs/superpowers/](docs/superpowers/) | 规格驱动开发（SDD）设计规格说明书与实施计划（账号体系、独立桌面版与配额限流） |
-| [部署手册.md](部署手册.md) | 云服务器（Ubuntu 22.04 + MySQL 8 + Nginx + systemd）全流程部署与排错手册 |
+| [docs/](docs/README.md) | 统一文档中心：产品路线图（[ROADMAP](docs/pm/ROADMAP.md)）、迭代看板（[SPRINT_BACKLOG](docs/pm/SPRINT_BACKLOG.md)）、发布规范（[RELEASE_CHECKLIST](docs/pm/RELEASE_CHECKLIST.md)）与技术设计规格（[superpowers/](docs/superpowers/)） |
+| [docs/ops/部署手册.md](docs/ops/部署手册.md) | 云服务器（Ubuntu 22.04 + MySQL 8 + Nginx + systemd）全流程部署与排错手册 |
+| [CHANGELOG.md](CHANGELOG.md) | 产品版本变更日志（记录各版本新增特性、架构演进与修复） |
 
 ---
 
